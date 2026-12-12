@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Provider Dashboard | Ahoteɛ</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- NEW: Load the user's saved theme -->
+    <script>
+        const savedTheme = localStorage.getItem("ahotee-theme") || "light";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    </script>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>♻ Ahoteɛ Collection Services</h2>
+
+    <!-- NEW: Theme switch and Logout -->
+    <div style="display: flex; align-items: center; gap: 15px;">
+        <button type="button" id="themeToggle">
+            🌙 Dark Mode
+        </button>
+
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+    </div>
+</nav>
+
+<main class="dashboard">
+
+    <h1>My Collection Tasks</h1>
+
+    <p>Manage waste collection assignments.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% for task in tasks %}
+
+    <div class="dashboard-card">
+
+        <h3>{{ task.complaint.reference_number }}</h3>
+
+        <p>
+            <strong>Category:</strong>
+            {{ task.complaint.category }}
+        </p>
+
+        <p>
+            <strong>Location:</strong>
+            {{ task.complaint.location }}
+        </p>
+
+        <p>
+            <strong>Description:</strong>
+            {{ task.complaint.description }}
+        </p>
+
+        <p>
+            <strong>Task Status:</strong>
+            {{ task.status|replace('_', ' ')|title }}
+        </p>
+
+        {% if task.status == "assigned" %}
+
+        <form method="POST"
+              action="{{ url_for(
+                  'provider.start_task',
+                  task_id=task.id
+              ) }}">
+
+            <button type="submit">Start Collection</button>
+
+        </form>
+
+        {% elif task.status == "in_progress" %}
+
+        <form method="POST"
+              action="{{ url_for(
+                  'provider.submit_completion',
+                  task_id=task.id
+              ) }}">
+
+            <label>Collection Completion Details</label>
+
+            <textarea name="completion_notes"
+                      maxlength="2000"
+                      placeholder="Describe the collection work completed..."
+                      required></textarea>
+
+            <button type="submit">
+                Submit for Verification
+            </button>
+
+        </form>
+
+        {% elif task.status == "awaiting_verification" %}
+
+            <p>Awaiting administrator verification.</p>
+
+        {% elif task.status == "resolved" %}
+
+            <p>Collection officially verified and resolved.</p>
+
+        {% endif %}
+
+    </div>
+
+    {% else %}
+
+        <div class="dashboard-card">
+            <h3>No Assigned Tasks</h3>
+            <p>You currently have no waste collection assignments.</p>
+        </div>
+
+    {% endfor %}
+
+</main>
+
+<!-- NEW: Theme switching functionality -->
+<script>
+    const themeToggle = document.getElementById("themeToggle");
+
+    function updateThemeButton() {
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        themeToggle.textContent =
+            currentTheme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+    }
+
+    themeToggle.addEventListener("click", function () {
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        const newTheme =
+            currentTheme === "dark" ? "light" : "dark";
+
+        document.documentElement.setAttribute("data-theme", newTheme);
+
+        localStorage.setItem("ahotee-theme", newTheme);
+
+        updateThemeButton();
+    });
+
+    updateThemeButton();
+</script>
+
+</body>
+</html>

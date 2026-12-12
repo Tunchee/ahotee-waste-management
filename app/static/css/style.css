@@ -1,0 +1,663 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f2;
+    min-height: 100vh;
+}
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.auth-card {
+    background: white;
+    width: 100%;
+    max-width: 430px;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.auth-card h2 {
+    text-align: center;
+    color: #176b3a;
+    margin-bottom: 10px;
+}
+
+.auth-card p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline-color: #198754;
+}
+
+.auth-card button {
+    width: 100%;
+    padding: 13px;
+    background: #198754;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.auth-card button:hover {
+    background: #146c43;
+}
+
+.auth-card a {
+    color: #198754;
+    text-decoration: none;
+}
+
+.alert {
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.alert.success {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.alert.danger {
+    background: #f8d7da;
+    color: #842029;
+}
+
+
+/* Ahoteɛ dashboard styling */
+
+.navbar {
+    background: #176b3a;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.dashboard {
+    padding: 40px 5%;
+}
+
+.dashboard h1 {
+    color: #176b3a;
+    margin-bottom: 10px;
+}
+
+.dashboard > p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.dashboard-card h3 {
+    color: #176b3a;
+    margin-bottom: 12px;
+}
+
+.dashboard-card p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.dashboard-card a {
+    display: inline-block;
+    background: #198754;
+    color: white;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+}
+
+.dashboard-card a:hover {
+    background: #146c43;
+}
+
+@media (max-width: 650px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+}
+
+
+/* Complaint tracking styles */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #176b3a;
+    color: white;
+}
+
+td a {
+    color: #198754;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.status.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status.assigned {
+    background: #cfe2ff;
+    color: #084298;
+}
+
+.status.in_progress {
+    background: #d1ecf1;
+    color: #055160;
+}
+
+.status.resolved {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.timeline {
+    border-left: 3px solid #198754;
+    margin: 25px 0 0 10px;
+    padding-left: 25px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -34px;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    background: #198754;
+    border-radius: 50%;
+}
+
+.timeline-item h3 {
+    color: #176b3a;
+    margin-bottom: 8px;
+}
+
+.timeline-item p {
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.timeline-item small {
+    color: #888;
+}
+
+table select,
+table textarea {
+    width: 100%;
+    padding: 9px;
+    margin-bottom: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+table textarea {
+    min-height: 65px;
+    resize: vertical;
+}
+
+table button {
+    background: #198754;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+table button:hover {
+    background: #146c43;
+}
+
+
+/* =====================================================
+   AHOTEƐ ADMINISTRATOR DASHBOARD - DARK MODE
+   NEW: Administrator dashboard styling
+   ===================================================== */
+
+body.admin-dark {
+    background: #101820;
+    color: #e5e7eb;
+    min-height: 100vh;
+}
+
+/* Administrator navigation */
+
+body.admin-dark .admin-navbar {
+    background: #17232d;
+    color: #ffffff;
+    border-bottom: 1px solid #2b3945;
+    padding: 20px 5%;
+}
+
+body.admin-dark .admin-navbar a {
+    color: #d1fae5;
+}
+
+/* Main dashboard */
+
+body.admin-dark .admin-dashboard {
+    max-width: 1500px;
+    margin: auto;
+    padding: 40px 5%;
+}
+
+body.admin-dark .admin-welcome {
+    margin-bottom: 35px;
+}
+
+body.admin-dark .admin-welcome h1 {
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+body.admin-dark .admin-welcome p {
+    color: #aab7c4;
+    margin-bottom: 0;
+}
+
+/* Section headings */
+
+body.admin-dark .admin-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+body.admin-dark .admin-section-heading h2 {
+    color: #ffffff;
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+body.admin-dark .admin-section-heading p {
+    color: #9caab7;
+    margin-bottom: 0;
+}
+
+/* System overview */
+
+body.admin-dark .admin-overview {
+    margin-bottom: 45px;
+}
+
+body.admin-dark .admin-stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+body.admin-dark .admin-stat-card {
+    background: #1b2934;
+    border: 1px solid #2c3b47;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+body.admin-dark .admin-stat-card:hover {
+    transform: translateY(-3px);
+    border-color: #198754;
+}
+
+body.admin-dark .admin-stat-card h3 {
+    color: #a7b8c6;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+body.admin-dark .admin-stat-card p {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+/* NEW: Separate Administration section */
+
+body.admin-dark .admin-management-section {
+    margin-top: 45px;
+    padding: 30px;
+    background: #17232d;
+    border: 1px solid #2c3b47;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+body.admin-dark .admin-actions-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Administration action cards */
+
+body.admin-dark .admin-action-card {
+    background: #202f3b;
+    border: 1px solid #344653;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: none;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+body.admin-dark .admin-action-card:hover {
+    transform: translateY(-4px);
+    border-color: #198754;
+}
+
+body.admin-dark .admin-card-icon {
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+body.admin-dark .admin-action-card h3 {
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+body.admin-dark .admin-action-card p {
+    color: #aab7c4;
+    line-height: 1.6;
+    min-height: 50px;
+}
+
+body.admin-dark .admin-action-card a {
+    display: inline-block;
+    background: #198754;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 11px 17px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+body.admin-dark .admin-action-card a:hover {
+    background: #146c43;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1000px) {
+    body.admin-dark .admin-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.admin-dark .admin-actions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    body.admin-dark .admin-dashboard {
+        padding: 25px 5%;
+    }
+
+    body.admin-dark .admin-stats-grid,
+    body.admin-dark .admin-actions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body.admin-dark .admin-management-section {
+        padding: 20px;
+        margin-top: 30px;
+    }
+
+    body.admin-dark .admin-section-heading h2 {
+        font-size: 20px;
+    }
+
+    body.admin-dark .admin-stat-card p {
+        font-size: 26px;
+    }
+}
+
+
+/* =====================================================
+   USER THEME SUPPORT - LIGHT AND DARK MODE
+   NEW: Shared theme foundation for resident/provider pages
+   ===================================================== */
+
+/* This applies when a user page has data-theme="dark" */
+html[data-theme="dark"] body {
+    background: #101820;
+    color: #e5e7eb;
+}
+
+html[data-theme="dark"] .navbar {
+    background: #17232d;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .navbar a {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .dashboard h1,
+html[data-theme="dark"] .dashboard h2,
+html[data-theme="dark"] .dashboard h3 {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .dashboard > p {
+    color: #aab7c4;
+}
+
+html[data-theme="dark"] .dashboard-card {
+    background: #1b2934;
+    color: #e5e7eb;
+    border: 1px solid #2c3b47;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="dark"] .dashboard-card h3 {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .dashboard-card p {
+    color: #aab7c4;
+}
+
+html[data-theme="dark"] .table-container {
+    background: #1b2934;
+}
+
+html[data-theme="dark"] table {
+    color: #e5e7eb;
+}
+
+html[data-theme="dark"] th {
+    background: #176b3a;
+}
+
+html[data-theme="dark"] td {
+    border-bottom-color: #344653;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+    background: #202f3b;
+    color: #ffffff;
+    border-color: #40515e;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: #aab7c4;
+}
+
+/* Light mode remains the existing default stylesheet */
+
+
+/* PROVIDER DASHBOARD THEME BUTTON */
+#themeToggle {
+    background: #ffffff;
+    color: #176b3a;
+    font-weight: bold;
+}
+
+#themeToggle:hover {
+    opacity: 0.85;
+}
+
+/* DARK MODE BUTTON */
+html[data-theme="dark"] #themeToggle {
+    background: #263846;
+    color: #ffffff;
+    border: 1px solid #40515e;
+}
+
+/* PROVIDER TASK FORMS */
+.dashboard-card form {
+    margin-top: 15px;
+}
+
+.dashboard-card label {
+    display: block;
+    margin-bottom: 8px;
+    color: inherit;
+}
+
+.dashboard-card textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    resize: vertical;
+}
+
+html[data-theme="dark"] .dashboard-card textarea {
+    background: #202f3b;
+    color: #ffffff;
+    border-color: #40515e;
+}
+
+
+/* =========================================
+   SHARED RESIDENT AND PROVIDER THEME BUTTON
+   ========================================= */
+
+#themeToggle {
+    padding: 9px 14px;
+    background: #ffffff;
+    color: #176b3a;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#themeToggle:hover {
+    opacity: 0.85;
+}
+
+html[data-theme="dark"] #themeToggle {
+    background: #263846;
+    color: #ffffff;
+    border: 1px solid #40515e;
+}
+
+/* =========================================
+   RESIDENT DASHBOARD NAVIGATION
+   ========================================= */
+
+.resident-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.resident-nav-actions span {
+    color: inherit;
+}
+
+/* Mobile navigation */
+@media (max-width: 650px) {
+    .resident-nav-actions {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}

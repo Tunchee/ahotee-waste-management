@@ -1,0 +1,25 @@
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local instance files
+instance/
+
+# Uploaded files
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+
+# Local administration and database testing scripts
+create_admin.py
+test_db.py

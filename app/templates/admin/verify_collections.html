@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Verify Collections | Ahoteɛ</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>♻ Ahoteɛ Administration</h2>
+    <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+</nav>
+
+<main class="dashboard">
+
+    <h1>Collection Verification</h1>
+
+    <p>Review provider submissions before resolving complaints.</p>
+
+    {% for task in tasks %}
+
+    <div class="dashboard-card">
+
+        <h3>{{ task.complaint.reference_number }}</h3>
+
+        <p>
+            <strong>Provider:</strong>
+            {{ task.provider.company_name }}
+        </p>
+
+        <p>
+            <strong>Location:</strong>
+            {{ task.complaint.location }}
+        </p>
+
+        <p>
+            <strong>Completion details:</strong>
+            {{ task.completion_notes }}
+        </p>
+
+        <form method="POST"
+              action="{{ url_for(
+                  'admin.verify_collection',
+                  task_id=task.id
+              ) }}">
+
+            <label>Verification decision</label>
+
+            <select name="decision" required>
+                <option value="">Choose decision</option>
+                <option value="approve">Approve collection</option>
+                <option value="reject">Reject collection</option>
+            </select>
+
+            <label>Administrator remarks</label>
+
+            <textarea name="message"
+                      maxlength="1000"
+                      placeholder="Enter verification remarks..."
+                      required></textarea>
+
+            <button type="submit">Submit Decision</button>
+
+        </form>
+
+    </div>
+
+    {% else %}
+
+    <div class="dashboard-card">
+        <h3>No Collections Awaiting Verification</h3>
+        <p>There are currently no completed tasks awaiting review.</p>
+    </div>
+
+    {% endfor %}
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manage Providers | Ahoteɛ</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .provider-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 650px;
+            width: 100%;
+        }
+
+        .provider-form label {
+            display: block;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .provider-form input,
+        .provider-form select,
+        .provider-form textarea {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .provider-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .provider-form button {
+            margin-top: 15px;
+            padding: 13px;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .provider-card {
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .form-description {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* NEW: Styling for the fixed operating hours note */
+        .operating-hours-note {
+            color: #666;
+            font-size: 13px;
+            margin-top: -5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>♻ Ahoteɛ Administration</h2>
+    <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+</nav>
+
+<main class="dashboard">
+
+    <h1>Collection Provider Management</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="dashboard-card provider-card">
+
+        <h2>Register Provider Profile</h2>
+
+        <p class="form-description">
+            Complete the form below to register a waste collection provider.
+        </p>
+
+        <form method="POST"
+              action="{{ url_for('admin.manage_providers') }}"
+              class="provider-form"
+              id="providerForm">
+
+            <label for="user_id">Provider User Account</label>
+
+            <select name="user_id" id="user_id" required>
+                <option value="">Select provider account</option>
+
+                {% for user in eligible_users %}
+                    <option value="{{ user.id }}">
+                        {{ user.full_name }} - {{ user.email }}
+                    </option>
+                {% else %}
+                    <option value="" disabled>
+                        No eligible provider accounts found
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label for="company_name">Company Name</label>
+            <input type="text" id="company_name"
+                   name="company_name" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone"
+                   name="phone" required>
+
+
+            <!-- NEW: GHANA REGION DROPDOWN -->
+
+            <label for="region">Region</label>
+
+            <select id="region" name="region" required>
+                <option value="">Select region</option>
+
+                {% for region in regions %}
+                    <option value="{{ region }}">{{ region }}</option>
+                {% endfor %}
+            </select>
+
+
+            <!-- NEW: DEPENDENT DISTRICT / MUNICIPALITY DROPDOWN -->
+
+            <label for="district">District / Municipality</label>
+
+            <select id="district"
+                    name="district"
+                    required
+                    disabled>
+
+                <option value="">Select a region first</option>
+
+            </select>
+
+
+            <!-- UPDATED: SERVICE AREA IS GENERATED AUTOMATICALLY -->
+
+            <input type="hidden"
+                   id="service_area"
+                   name="service_area">
+
+
+            <label for="address">Business Address</label>
+            <input type="text" id="address" name="address">
+
+            <label for="email">Provider Email</label>
+            <input type="email" id="email" name="email">
+
+            <label for="description">Company Description</label>
+            <textarea id="description" name="description"></textarea>
+
+
+            <!-- UPDATED: FIXED OPERATING HOURS -->
+
+            <label for="operating_hours">Operating Hours</label>
+
+            <input
+                type="text"
+                id="operating_hours"
+                value="6:00 AM - 3:00 PM"
+                readonly
+            >
+
+            <small class="operating-hours-note">
+                All providers operate during these hours.
+            </small>
+
+
+            <label for="latitude">Latitude</label>
+            <input type="number"
+                   step="any"
+                   id="latitude"
+                   name="latitude"
+                   placeholder="Example: 5.6037">
+
+            <label for="longitude">Longitude</label>
+            <input type="number"
+                   step="any"
+                   id="longitude"
+                   name="longitude"
+                   placeholder="Example: -0.1870">
+
+
+            <button type="submit">Create Provider Profile</button>
+
+        </form>
+
+    </div>
+
+
+    <!-- EXISTING: REGISTERED PROVIDERS TABLE -->
+
+    <h2>Registered Providers</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Contact</th>
+                    <th>Service Area</th>
+                    <th>Approval</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for provider in providers %}
+                <tr>
+                    <td>{{ provider.company_name }}</td>
+                    <td>{{ provider.phone }}</td>
+                    <td>{{ provider.service_area }}</td>
+
+                    <td>
+                        {{ "Approved" if provider.approved else "Pending approval" }}
+                    </td>
+
+                    <td>
+                        {% if not provider.approved %}
+                        <form method="POST"
+                              action="{{ url_for(
+                                  'admin.approve_provider',
+                                  provider_id=provider.id
+                              ) }}">
+                            <button type="submit">Approve</button>
+                        </form>
+                        {% else %}
+                            Approved
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="5">No providers registered yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</main>
+
+
+<!-- NEW: REGION AND DISTRICT DROPDOWN JAVASCRIPT -->
+
+<script>
+    // District data is supplied by Flask from ghana_districts.py
+    const districtsByRegion = {{ districts_by_region | tojson }};
+
+    const regionSelect = document.getElementById("region");
+    const districtSelect = document.getElementById("district");
+    const serviceAreaInput = document.getElementById("service_area");
+    const providerForm = document.getElementById("providerForm");
+
+
+    // When a region is selected, load only its districts
+    regionSelect.addEventListener("change", function () {
+
+        const selectedRegion = this.value;
+
+        // Clear previous district selections
+        districtSelect.innerHTML =
+            '<option value="">Select district / municipality</option>';
+
+        // Clear previous service area
+        serviceAreaInput.value = "";
+
+        // Check whether a valid region was selected
+        if (!selectedRegion || !districtsByRegion[selectedRegion]) {
+
+            districtSelect.disabled = true;
+
+            return;
+        }
+
+        // Load districts belonging to the selected region
+        districtsByRegion[selectedRegion].forEach(function (district) {
+
+            const option = document.createElement("option");
+
+            option.value = district;
+            option.textContent = district;
+
+            districtSelect.appendChild(option);
+
+        });
+
+        // Enable district dropdown
+        districtSelect.disabled = false;
+
+    });
+
+
+    // When a district is selected, combine it with the region
+    districtSelect.addEventListener("change", function () {
+
+        const selectedRegion = regionSelect.value;
+        const selectedDistrict = this.value;
+
+        if (selectedRegion && selectedDistrict) {
+
+            serviceAreaInput.value =
+                selectedRegion + " - " + selectedDistrict;
+
+        } else {
+
+            serviceAreaInput.value = "";
+
+        }
+
+    });
+
+
+    // NEW: Prevent submission without a valid combined service area
+    providerForm.addEventListener("submit", function (event) {
+
+        if (!regionSelect.value || !districtSelect.value) {
+
+            event.preventDefault();
+
+            alert("Please select both a region and a district.");
+
+            return;
+        }
+
+        serviceAreaInput.value =
+            regionSelect.value + " - " + districtSelect.value;
+
+    });
+
+</script>
+
+</body>
+</html>

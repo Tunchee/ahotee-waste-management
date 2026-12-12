@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Find Collection Services | Ahoteɛ</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        .service-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .search-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .search-form input,
+        .search-form select {
+            flex: 1;
+            min-width: 180px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        #map {
+            width: 100%;
+            height: 420px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .provider-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .provider-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.06);
+        }
+
+        .provider-card h3 {
+            color: #176b3a;
+        }
+
+        .provider-card a {
+            color: #198754;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .service-button {
+            background: #198754;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>♻ Ahoteɛ</h2>
+    <a href="{{ url_for('resident.dashboard') }}">Dashboard</a>
+</nav>
+
+<main class="service-container">
+
+    <h1>Find Waste Collection Services</h1>
+
+    <p>
+        Discover approved waste collection companies
+        serving your community.
+    </p>
+
+    <form method="GET"
+          action="{{ url_for('resident.find_services') }}"
+          class="search-form">
+
+        <input
+            type="text"
+            name="q"
+            value="{{ search }}"
+            placeholder="Enter community or service area">
+
+        <select name="radius">
+            <option value="5" {% if radius == 5 %}selected{% endif %}>
+                Within 5 km
+            </option>
+
+            <option value="10" {% if radius == 10 %}selected{% endif %}>
+                Within 10 km
+            </option>
+
+            <option value="20" {% if radius == 20 %}selected{% endif %}>
+                Within 20 km
+            </option>
+
+            <option value="50" {% if radius == 50 %}selected{% endif %}>
+                Within 50 km
+            </option>
+        </select>
+
+        <input type="hidden" name="lat" id="latitude">
+        <input type="hidden" name="lng" id="longitude">
+
+        <button type="button"
+                class="service-button"
+                id="location-btn">
+            Use My Location
+        </button>
+
+        <button type="submit" class="service-button">
+            Search
+        </button>
+
+    </form>
+
+    <div id="location-message"></div>
+
+    <h2>Collection Service Locations</h2>
+
+    <div id="map"></div>
+
+    <h2>Available Collection Providers</h2>
+
+    <div class="provider-list">
+
+        {% for item in results %}
+
+        {% set provider = item.provider %}
+
+        <div class="provider-card">
+
+            <h3>{{ provider.company_name }}</h3>
+
+            <p>
+                <strong>Service area:</strong>
+                {{ provider.service_area }}
+            </p>
+
+            {% if provider.address %}
+            <p>
+                <strong>Address:</strong>
+                {{ provider.address }}
+            </p>
+            {% endif %}
+
+            {% if item.distance is not none %}
+            <p>
+                <strong>Distance:</strong>
+                {{ "%.2f"|format(item.distance) }} km
+            </p>
+            {% endif %}
+
+            {% if provider.description %}
+            <p>{{ provider.description }}</p>
+            {% endif %}
+
+            <p>
+                <strong>Operating hours:</strong>
+                {{ provider.operating_hours or "Contact provider" }}
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                <a href="tel:{{ provider.phone }}">
+                    {{ provider.phone }}
+                </a>
+            </p>
+
+            {% if provider.email %}
+            <p>
+                <strong>Email:</strong>
+                <a href="mailto:{{ provider.email }}">
+                    Contact provider
+                </a>
+            </p>
+            {% endif %}
+
+        </div>
+
+        {% else %}
+
+        <div class="provider-card">
+            <h3>No Providers Found</h3>
+            <p>
+                No approved providers match your search.
+                Try another community or a wider search.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    const providers = {{ map_points | tojson }};
+
+    const map = L.map("map").setView([7.9465, -1.0232], 7);
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution: "&copy; OpenStreetMap contributors"
+        }
+    ).addTo(map);
+
+    providers.forEach(provider => {
+
+        if (
+            provider.latitude !== null &&
+            provider.longitude !== null
+        ) {
+
+            L.marker([
+                provider.latitude,
+                provider.longitude
+            ])
+            .addTo(map)
+            .bindPopup(
+                `<strong>${escapeHtml(provider.name)}</strong><br>
+                 ${escapeHtml(provider.area)}`
+            );
+
+        }
+
+    });
+
+    function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    document.getElementById("location-btn")
+        .addEventListener("click", function() {
+
+            if (!navigator.geolocation) {
+                document.getElementById("location-message").textContent =
+                    "Your browser does not support location services.";
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+
+                function(position) {
+
+                    document.getElementById("latitude").value =
+                        position.coords.latitude;
+
+                    document.getElementById("longitude").value =
+                        position.coords.longitude;
+
+                    document.getElementById("location-message").textContent =
+                        "Location captured. Click Search to find nearby providers.";
+
+                },
+
+                function() {
+
+                    document.getElementById("location-message").textContent =
+                        "Location unavailable. Please search by community.";
+
+                }
+            );
+
+        });
+</script>
+
+</body>
+</html>

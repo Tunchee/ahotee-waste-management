@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Complaints | Ahoteɛ</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>♻ Ahoteɛ</h2>
+    <a href="{{ url_for('resident.dashboard') }}">Dashboard</a>
+</nav>
+
+<main class="dashboard">
+
+    <h1>My Waste Complaints</h1>
+
+    <p>View and monitor your submitted waste complaints.</p>
+
+    {% if complaints %}
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for complaint in complaints %}
+
+                <tr>
+                    <td>{{ complaint.reference_number }}</td>
+
+                    <td>{{ complaint.category }}</td>
+
+                    <td>{{ complaint.location }}</td>
+
+                    <td>
+                        {{ complaint.created_at.strftime('%d %b %Y') }}
+                    </td>
+
+                    <td>
+                        <span class="status {{ complaint.status }}">
+                            {{ complaint.status|replace('_', ' ')|title }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <a href="{{ url_for(
+                            'resident.track_complaint',
+                            complaint_id=complaint.id
+                        ) }}">
+                            Track
+                        </a>
+                    </td>
+                </tr>
+
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <div class="dashboard-card">
+            <h3>No complaints yet</h3>
+            <p>You have not submitted any waste complaints.</p>
+
+            <a href="{{ url_for('resident.report_waste') }}">
+                Report Waste
+            </a>
+        </div>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>

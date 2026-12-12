@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AHOTEƐ | Reports & Analytics</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .reports-container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .reports-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .reports-header h1 {
+            margin-bottom: 8px;
+        }
+
+        .reports-header p {
+            color: #aab7c4;
+        }
+
+        .report-back {
+            padding: 11px 18px;
+            background: #263b4a;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .report-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .report-card {
+            background: #17232d;
+            border: 1px solid #2b3d49;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .report-card p {
+            color: #aab7c4;
+            margin-bottom: 12px;
+        }
+
+        .report-card h2 {
+            font-size: 30px;
+            color: #ffffff;
+        }
+
+        .report-section {
+            background: #17232d;
+            border: 1px solid #2b3d49;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .report-section h2 {
+            margin-bottom: 22px;
+            color: #ffffff;
+        }
+
+        .monthly-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 15px;
+            min-height: 230px;
+            padding: 20px 5px 0;
+            border-bottom: 1px solid #42515c;
+        }
+
+        .month-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 210px;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .month-value {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .month-bar {
+            width: min(55px, 80%);
+            min-height: 3px;
+            background: #20b486;
+            border-radius: 7px 7px 0 0;
+            transition: height 0.3s ease;
+        }
+
+        .month-label {
+            color: #aab7c4;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        .report-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        .report-table th,
+        .report-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #30414d;
+        }
+
+        .report-table th {
+            color: #20b486;
+        }
+
+        .report-table td {
+            color: #e1e8ed;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 9px;
+            background: #34434d;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 7px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #20b486;
+            border-radius: 10px;
+        }
+
+        .empty-report {
+            color: #aab7c4;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media (max-width: 900px) {
+            .report-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .report-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .reports-container {
+                padding: 12px;
+            }
+
+            .report-section {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body class="admin-dark">
+
+<nav class="navbar admin-navbar">
+    <h2>♻ AHOTEƐ Admin</h2>
+    <a href="{{ url_for('auth.logout') }}">Logout</a>
+</nav>
+
+<main class="reports-container">
+
+
+<div class="reports-header">
+    <div>
+        <h1>Reports & Analytics</h1>
+        <p>Monitor waste collection activities and system performance.</p>
+    </div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="{{ url_for('admin.export_reports_pdf') }}"
+           class="report-back"
+           style="background:#b83c3c;">
+            <span>📄 Download PDF</span>
+        </a>
+
+        <a href="{{ url_for('admin.export_reports_excel') }}"
+           class="report-back"
+           style="background:#16845f;">
+            <span>📊 Download Excel</span>
+        </a>
+
+        <a href="{{ url_for('admin.dashboard') }}" class="report-back">
+            ← Dashboard
+        </a>
+    </div>
+</div>
+
+
+    <!-- Complaint and provider statistics -->
+    <section class="report-stats">
+
+        <div class="report-card">
+            <p>Total Complaints</p>
+            <h2>{{ total_complaints }}</h2>
+        </div>
+
+        <div class="report-card">
+            <p>Pending Complaints</p>
+            <h2>{{ pending_complaints }}</h2>
+        </div>
+
+        <div class="report-card">
+            <p>In Progress</p>
+            <h2>{{ in_progress_complaints }}</h2>
+        </div>
+
+        <div class="report-card">
+            <p>Resolved Complaints</p>
+            <h2>{{ resolved_complaints }}</h2>
+        </div>
+
+        <div class="report-card">
+            <p>Awaiting Verification</p>
+            <h2>{{ awaiting_verification }}</h2>
+        </div>
+
+        <div class="report-card">
+            <p>Total Providers</p>
+            <h2>{{ total_providers }}</h2>
+        </div>
+
+        <div class="report-card">
+            <p>Approved Providers</p>
+            <h2>{{ approved_providers }}</h2>
+        </div>
+
+        <div class="report-card">
+            <p>Average Collection Time</p>
+            <h2>{{ average_completion_hours }} hrs</h2>
+        </div>
+
+    </section>
+
+    <!-- Monthly complaint chart -->
+    <section class="report-section">
+
+        <h2>Monthly Complaint Trends</h2>
+        <p style="color:#aab7c4;">
+            Complaints submitted over the last six months.
+        </p>
+
+        {% set max_monthly = monthly_values|max if monthly_values else 0 %}
+
+        <div class="monthly-chart">
+
+            {% for label in monthly_labels %}
+
+                {% set value = monthly_values[loop.index0] %}
+
+                {% if max_monthly > 0 %}
+                    {% set bar_height = (value / max_monthly * 160)|int %}
+                {% else %}
+                    {% set bar_height = 3 %}
+                {% endif %}
+
+                <div class="month-column">
+
+                    <span class="month-value">{{ value }}</span>
+
+                    <div class="month-bar"
+                         style="height: {{ bar_height }}px;">
+                    </div>
+
+                    <span class="month-label">{{ label }}</span>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- Provider performance -->
+    <section class="report-section">
+
+        <h2>Provider Performance</h2>
+
+        <div class="report-table-wrapper">
+
+            <table class="report-table">
+
+                <thead>
+                    <tr>
+                        <th>Provider</th>
+                        <th>Assigned Tasks</th>
+                        <th>Resolved Tasks</th>
+                        <th>Completion Rate</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for provider in provider_performance %}
+
+                    <tr>
+                        <td>{{ provider.company_name }}</td>
+
+                        <td>{{ provider.total_tasks }}</td>
+
+                        <td>{{ provider.resolved_tasks }}</td>
+
+                        <td>
+                            {{ provider.completion_rate }}%
+
+                            <div class="progress-track">
+                                <div class="progress-fill"
+                                     style="width: {{ provider.completion_rate }}%;">
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4" class="empty-report">
+                            No provider performance data available yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Complaints | Ahoteɛ</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>♻ Ahoteɛ Administration</h2>
+    <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+</nav>
+
+<main class="dashboard">
+
+    <h1>Manage Waste Complaints</h1>
+
+    <p>Review and update resident waste complaints.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if complaints %}
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Resident</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Assigned Provider</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for complaint in complaints %}
+
+                <tr>
+                    <td>{{ complaint.reference_number }}</td>
+
+                    <td>{{ complaint.user.full_name }}</td>
+
+                    <td>{{ complaint.category }}</td>
+
+                    <td>{{ complaint.location }}</td>
+
+                    <!-- Assigned Provider -->
+                    <td>
+
+                        {% if complaint.collection_task %}
+
+                            {{ complaint.collection_task.provider.company_name }}
+
+                        {% elif complaint.status == "pending" %}
+
+                            <form method="POST"
+                                  action="{{ url_for(
+                                      'admin.assign_provider',
+                                      complaint_id=complaint.id
+                                  ) }}">
+
+                                <select name="provider_id" required>
+                                    <option value="">Select provider</option>
+
+                                    {% for provider in providers %}
+                                        <option value="{{ provider.id }}">
+                                            {{ provider.company_name }}
+                                        </option>
+                                    {% endfor %}
+
+                                </select>
+
+                                <button type="submit">Assign</button>
+
+                            </form>
+
+                        {% else %}
+
+                            Not assigned
+
+                        {% endif %}
+
+                    </td>
+
+                    <!-- Current Status -->
+                    <td>
+                        <span class="status {{ complaint.status }}">
+                            {{ complaint.status|replace('_', ' ')|title }}
+                        </span>
+                    </td>
+
+                    <!-- Update Status -->
+                    <td>
+
+                        <form method="POST"
+                              action="{{ url_for(
+                                  'admin.update_complaint',
+                                  complaint_id=complaint.id
+                              ) }}">
+
+                            <select name="status" required>
+
+                                <option value="pending"
+                                    {% if complaint.status == 'pending' %}selected{% endif %}>
+                                    Pending
+                                </option>
+
+                                <option value="assigned"
+                                    {% if complaint.status == 'assigned' %}selected{% endif %}>
+                                    Assigned
+                                </option>
+
+                                <option value="in_progress"
+                                    {% if complaint.status == 'in_progress' %}selected{% endif %}>
+                                    In Progress
+                                </option>
+
+                                <option value="awaiting_verification"
+                                    {% if complaint.status == 'awaiting_verification' %}selected{% endif %}>
+                                    Awaiting Verification
+                                </option>
+
+                                <option value="resolved"
+                                    {% if complaint.status == 'resolved' %}selected{% endif %}>
+                                    Resolved
+                                </option>
+
+                            </select>
+
+                            <textarea name="message"
+                                      placeholder="Enter progress update"
+                                      maxlength="1000"
+                                      required></textarea>
+
+                            <button type="submit">
+                                Update
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <div class="dashboard-card">
+            <h3>No Complaints Found</h3>
+            <p>There are currently no waste complaints.</p>
+        </div>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report Waste | Ahoteɛ</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        .complaint-container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 25px;
+        }
+
+        .complaint-form {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        #map {
+            height: 350px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .submit-btn {
+            background: #198754;
+            color: white;
+            padding: 14px;
+            width: 100%;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>♻ Ahoteɛ</h2>
+    <a href="{{ url_for('resident.dashboard') }}">Dashboard</a>
+</nav>
+
+<main class="complaint-container">
+
+    <div class="complaint-form">
+
+        <h1>Report Uncollected Waste</h1>
+
+        <p>
+            Help us keep our communities clean.
+            Submit details about the waste problem.
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label>Waste Category</label>
+
+                <select name="category" required>
+                    <option value="">Select category</option>
+                    <option>Uncollected household waste</option>
+                    <option>Overflowing dustbin</option>
+                    <option>Illegal dumping</option>
+                    <option>Commercial waste</option>
+                    <option>Construction waste</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Describe the Waste Problem</label>
+
+                <textarea name="description"
+                          maxlength="3000"
+                          placeholder="Describe the waste problem..."
+                          required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Waste Location / Address</label>
+
+                <input type="text"
+                       name="location"
+                       maxlength="255"
+                       placeholder="Enter street, community or landmark"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Select Location on Map</label>
+
+                <p>Click on the map or use your current location.</p>
+
+                <button type="button"
+                        id="locate-btn">
+                    Use My Current Location
+                </button>
+
+                <div id="map"></div>
+
+                <input type="hidden"
+                       name="latitude"
+                       id="latitude">
+
+                <input type="hidden"
+                       name="longitude"
+                       id="longitude">
+
+                <p id="location-status"></p>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Waste Photograph</label>
+
+                <input type="file"
+                       name="image"
+                       accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+
+                <small>Maximum file size: 5 MB.</small>
+            </div>
+
+            <button type="submit"
+                    class="submit-btn">
+                Submit Complaint
+            </button>
+
+        </form>
+
+    </div>
+
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    const map = L.map('map').setView([7.9465, -1.0232], 6);
+
+    L.tileLayer(
+        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {
+            attribution: '&copy; OpenStreetMap contributors'
+        }
+    ).addTo(map);
+
+    let marker;
+
+    function setLocation(lat, lng) {
+
+        if (marker) {
+            map.removeLayer(marker);
+        }
+
+        marker = L.marker([lat, lng]).addTo(map);
+
+        document.getElementById('latitude').value = lat;
+        document.getElementById('longitude').value = lng;
+
+        document.getElementById('location-status').textContent =
+            `Selected coordinates: ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+    }
+
+    map.on('click', function(event) {
+
+        setLocation(
+            event.latlng.lat,
+            event.latlng.lng
+        );
+
+    });
+
+    document.getElementById('locate-btn')
+        .addEventListener('click', function() {
+
+            if (!navigator.geolocation) {
+                alert("Geolocation is not supported by your browser.");
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+
+                    map.setView([lat, lng], 16);
+
+                    setLocation(lat, lng);
+
+                },
+
+                function() {
+                    alert("Unable to access your location. Please select it on the map.");
+                }
+            );
+
+        });
+</script>
+
+</body>
+</html>

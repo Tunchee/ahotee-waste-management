@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Complaint | Ahoteɛ</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>♻ Ahoteɛ</h2>
+    <a href="{{ url_for('resident.my_complaints') }}">
+        My Complaints
+    </a>
+</nav>
+
+<main class="dashboard">
+
+    <h1>Complaint Tracking</h1>
+
+    <div class="dashboard-card">
+
+        <h3>Complaint Reference</h3>
+
+        <h2>{{ complaint.reference_number }}</h2>
+
+        <p>
+            <strong>Category:</strong>
+            {{ complaint.category }}
+        </p>
+
+        <p>
+            <strong>Description:</strong>
+            {{ complaint.description }}
+        </p>
+
+        <p>
+            <strong>Location:</strong>
+            {{ complaint.location }}
+        </p>
+
+        <p>
+            <strong>Date Submitted:</strong>
+            {{ complaint.created_at.strftime('%d %B %Y, %I:%M %p') }}
+        </p>
+
+        <p>
+            <strong>Current Status:</strong>
+
+            <span class="status {{ complaint.status }}">
+                {{ complaint.status|replace('_', ' ')|title }}
+            </span>
+        </p>
+
+        {% if task and task.provider %}
+
+            <p>
+                <strong>Collection Provider:</strong>
+                {{ task.provider.company_name }}
+            </p>
+
+        {% else %}
+
+            <p>
+                <strong>Collection Provider:</strong>
+                Awaiting assignment
+            </p>
+
+        {% endif %}
+
+        {% if complaint.image %}
+
+            <h3>Reported Photograph</h3>
+
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='uploads/complaints/' + complaint.image
+                ) }}"
+                alt="Reported waste"
+                style="max-width:300px;width:100%;border-radius:8px;"
+            >
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="dashboard-card">
+
+        <h2>Complaint Progress History</h2>
+
+        {% if complaint.updates %}
+
+            <div class="timeline">
+
+                {% for update in complaint.updates|sort(attribute='created_at') %}
+
+                    <div class="timeline-item">
+
+                        <h3>
+                            {{ update.status|replace('_', ' ')|title }}
+                        </h3>
+
+                        <p>{{ update.message }}</p>
+
+                        <small>
+                            {{ update.created_at.strftime(
+                                '%d %B %Y, %I:%M %p'
+                            ) }}
+                        </small>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p>No progress updates have been recorded yet.</p>
+
+        {% endif %}
+
+    </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ahoteɛ | Resident Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- NEW: Load saved theme before displaying the page -->
+    <script>
+        const savedTheme = localStorage.getItem("ahotee-theme") || "light";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    </script>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>♻ Ahoteɛ</h2>
+
+    <div class="resident-nav-actions">
+        <span>{{ current_user.full_name }}</span>
+
+        <!-- NEW: Theme switch -->
+        <button type="button" id="themeToggle">
+            🌙 Dark Mode
+        </button>
+
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+    </div>
+</nav>
+
+<main class="dashboard">
+
+    <h1>Resident Dashboard</h1>
+
+    <p>Welcome to Ahoteɛ Waste Management.</p>
+
+    <section class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <h3>Report Uncollected Waste</h3>
+            <p>Report waste that has not been collected in your area.</p>
+            <a href="{{ url_for('resident.report_waste') }}">
+                Report Waste
+            </a>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Find Collection Services</h3>
+            <p>Find waste collection providers near your location.</p>
+            <a href="{{ url_for('resident.find_services') }}">
+                Find Services
+            </a>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Track Complaints</h3>
+            <p>
+                Monitor the progress of your submitted complaints.
+            </p>
+            <a href="{{ url_for('resident.my_complaints') }}">
+                Track Complaints
+            </a>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>My Profile</h3>
+            <p>View your personal account information.</p>
+            <a href="#">View Profile</a>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Total Complaints</h3>
+            <h2>{{ total_complaints }}</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Pending Complaints</h3>
+            <h2>{{ pending_complaints }}</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Resolved Complaints</h3>
+            <h2>{{ resolved_complaints }}</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Find Collection Services</h3>
+            <p>
+                Discover approved waste collection companies
+                serving your community.
+            </p>
+            <a href="{{ url_for('resident.find_services') }}">
+                Find Services
+            </a>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- NEW: Theme switching functionality -->
+<script>
+    const themeToggle = document.getElementById("themeToggle");
+
+    function updateThemeButton() {
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        themeToggle.textContent =
+            currentTheme === "dark"
+                ? "☀️ Light Mode"
+                : "🌙 Dark Mode";
+    }
+
+    themeToggle.addEventListener("click", function () {
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        const newTheme =
+            currentTheme === "dark" ? "light" : "dark";
+
+        document.documentElement.setAttribute("data-theme", newTheme);
+
+        localStorage.setItem("ahotee-theme", newTheme);
+
+        updateThemeButton();
+    });
+
+    updateThemeButton();
+</script>
+
+</body>
+</html>
