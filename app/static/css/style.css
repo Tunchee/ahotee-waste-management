@@ -661,3 +661,359 @@ html[data-theme="dark"] #themeToggle {
         gap: 10px;
     }
 }
+
+
+/* =====================================
+   AHOTEE LOGIN PAGE
+===================================== */
+
+.ahotee-login-page {
+    margin: 0;
+    min-height: 100vh;
+    background: #f7fbf7;
+    color: #123d25;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Header */
+
+.ahotee-login-page .login-header {
+    min-height: 105px;
+    padding: 15px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid #dcebdd;
+    box-sizing: border-box;
+}
+
+.ahotee-login-page .login-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #145c30;
+    text-decoration: none;
+}
+
+.ahotee-login-page .brand-icon {
+    font-size: 48px;
+    color: #198754;
+}
+
+.ahotee-login-page .brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.ahotee-login-page .brand-text strong {
+    font-size: 32px;
+    letter-spacing: 1px;
+}
+
+.ahotee-login-page .brand-text small {
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-top: 3px;
+}
+
+.ahotee-login-page .signup-prompt {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: #64836b;
+}
+
+.ahotee-login-page .signup-button {
+    background: #198754;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.ahotee-login-page .signup-button:hover {
+    background: #116b3e;
+}
+
+/* Main layout */
+
+.ahotee-login-page .login-main {
+    min-height: calc(100vh - 105px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+    padding: 35px 5%;
+    box-sizing: border-box;
+}
+
+/* Illustration side */
+
+.ahotee-login-page .login-illustration {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+.ahotee-login-page .illustration-message h1 {
+    font-size: clamp(32px, 3.5vw, 48px);
+    line-height: 1.15;
+    margin: 0 0 18px;
+    color: #123d25;
+}
+
+.ahotee-login-page .illustration-message h1 span {
+    color: #198754;
+}
+
+.ahotee-login-page .illustration-message p {
+    color: #607a67;
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 470px;
+    margin-bottom: 15px;
+}
+
+.ahotee-login-page .login-image {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    max-height: 460px;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Login card */
+
+.ahotee-login-page .login-form-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ahotee-login-page .login-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 520px;
+    padding: 45px;
+    border-radius: 25px;
+    box-shadow: 0 12px 40px rgba(20, 80, 40, 0.10);
+    box-sizing: border-box;
+}
+
+.ahotee-login-page .login-symbol {
+    text-align: center;
+    color: #198754;
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.ahotee-login-page .login-card h2 {
+    text-align: center;
+    font-size: 34px;
+    color: #145c30;
+    margin: 0 0 10px;
+}
+
+.ahotee-login-page .login-subtitle {
+    text-align: center;
+    color: #819487;
+    margin-bottom: 35px;
+}
+
+/* Form */
+
+.ahotee-login-page .login-input-group {
+    margin-bottom: 23px;
+}
+
+.ahotee-login-page .login-input-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #205b35;
+}
+
+.ahotee-login-page .login-input-group input {
+    width: 100%;
+    height: 52px;
+    padding: 0 17px;
+    border: 1.5px solid #a8bdae;
+    border-radius: 30px;
+    outline: none;
+    font-size: 15px;
+    box-sizing: border-box;
+    background: #ffffff;
+    color: #263b2c;
+}
+
+.ahotee-login-page .login-input-group input:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.10);
+}
+
+.ahotee-login-page .password-wrapper {
+    position: relative;
+}
+
+.ahotee-login-page .password-wrapper input {
+    padding-right: 75px;
+}
+
+.ahotee-login-page .password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #198754;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Login button */
+
+.ahotee-login-page .login-submit {
+    width: 100%;
+    height: 53px;
+    border: none;
+    border-radius: 30px;
+    background: #198754;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 8px;
+}
+
+.ahotee-login-page .login-submit:hover {
+    background: #116b3e;
+    transform: translateY(-2px);
+}
+
+/* Divider and registration */
+
+.ahotee-login-page .login-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0;
+    color: #819487;
+    font-size: 13px;
+}
+
+.ahotee-login-page .login-divider::before,
+.ahotee-login-page .login-divider::after {
+    content: "";
+    height: 1px;
+    background: #e1e9e2;
+    flex: 1;
+}
+
+.ahotee-login-page .register-text {
+    text-align: center;
+    color: #596b5e;
+}
+
+.ahotee-login-page .register-text a {
+    color: #198754;
+    font-weight: bold;
+    text-decoration: none;
+    margin-left: 5px;
+}
+
+.ahotee-login-page .register-text a:hover {
+    text-decoration: underline;
+}
+
+/* Flash messages */
+
+.ahotee-login-page .alert {
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.ahotee-login-page .alert.danger {
+    background: #fde8e8;
+    color: #a32121;
+}
+
+.ahotee-login-page .alert.success {
+    background: #e5f5e9;
+    color: #176b3a;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 900px) {
+    .ahotee-login-page .login-main {
+        grid-template-columns: 1fr;
+        padding: 30px 5%;
+    }
+
+    .ahotee-login-page .login-illustration {
+        text-align: center;
+    }
+
+    .ahotee-login-page .illustration-message p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .ahotee-login-page .login-image {
+        max-height: 330px;
+        margin: auto;
+    }
+
+    .ahotee-login-page .login-card {
+        max-width: 550px;
+    }
+}
+
+@media (max-width: 550px) {
+    .ahotee-login-page .login-header {
+        min-height: 80px;
+        padding: 12px 4%;
+    }
+
+    .ahotee-login-page .brand-icon {
+        font-size: 32px;
+    }
+
+    .ahotee-login-page .brand-text strong {
+        font-size: 22px;
+    }
+
+    .ahotee-login-page .brand-text small {
+        font-size: 9px;
+    }
+
+    .ahotee-login-page .signup-prompt {
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .ahotee-login-page .signup-button {
+        padding: 10px 14px;
+    }
+
+    .ahotee-login-page .login-card {
+        padding: 28px 20px;
+    }
+
+    .ahotee-login-page .login-card h2 {
+        font-size: 28px;
+    }
+
+    .ahotee-login-page .illustration-message h1 {
+        font-size: 32px;
+    }
+}

@@ -1,63 +1,145 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Login - Ahoteɛ Waste Management</title>
+    <title>Login | AHOTEƐ Smart Waste Management</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
-
 </head>
 
-<body>
+<body class="ahotee-login-page">
 
-<div class="auth-container">
+    <header class="login-header">
+        <a href="{{ url_for('auth.login') }}" class="login-brand">
+            <span class="brand-icon">♻</span>
+            <span class="brand-text">
+                <strong>AHOTEƐ</strong>
+                <small>SMART WASTE MANAGEMENT</small>
+            </span>
+        </a>
 
-    <div class="auth-card">
-
-        <h2>Welcome Back</h2>
-
-        <p>Login to your account</p>
-
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% for category, message in messages %}
-                <div class="alert {{ category }}">
-                    {{ message }}
-                </div>
-            {% endfor %}
-        {% endwith %}
-
-        <form method="POST">
-
-            <input type="email"
-                   name="email"
-                   placeholder="Email Address"
-                   required>
-
-            <input type="password"
-                   name="password"
-                   placeholder="Password"
-                   required>
-
-            <button type="submit">
-                Login
-            </button>
-
-        </form>
-
-        <p>
-            Don't have an account?
-            <a href="{{ url_for('auth.register') }}">
-                Register
+        <div class="signup-prompt">
+            <span>New User?</span>
+            <a href="{{ url_for('auth.register') }}" class="signup-button">
+                Sign Up
             </a>
-        </p>
+        </div>
+    </header>
 
-    </div>
+    <main class="login-main">
 
-</div>
+        <section class="login-illustration">
+            <div class="illustration-message">
+                <h1>Cleaner Ghana,<br>
+                    <span>Healthier Tomorrow</span>
+                </h1>
+
+                <p>
+                    Report waste, find collection services
+                    and track your complaints with ease.
+                </p>
+            </div>
+
+            <img
+                src="{{ url_for('static', filename='images/login-illustration.png') }}"
+                alt="Community sanitation workers sorting recyclable waste"
+                class="login-image">
+        </section>
+
+        <section class="login-form-section">
+
+            <div class="login-card">
+
+                <div class="login-symbol">♻</div>
+
+                <h2>Welcome Back!</h2>
+                <p class="login-subtitle">Login to continue</p>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% for category, message in messages %}
+                        <div class="alert {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endwith %}
+
+                <form method="POST"
+                      action="{{ url_for('auth.login') }}">
+
+                    <div class="login-input-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="username@gmail.com"
+                            autocomplete="email"
+                            required>
+                    </div>
+
+                    <div class="login-input-group">
+                        <label for="password">Password</label>
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="togglePassword"
+                                aria-label="Show password">
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-submit">
+                        Login
+                    </button>
+
+                </form>
+
+                <div class="login-divider">
+                    <span>Secure access to AHOTEƐ</span>
+                </div>
+
+                <p class="register-text">
+                    Don't have an account?
+                    <a href="{{ url_for('auth.register') }}">
+                        Register
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const togglePassword = document.getElementById("togglePassword");
+        const passwordInput = document.getElementById("password");
+
+        togglePassword.addEventListener("click", function () {
+            const isPassword = passwordInput.type === "password";
+
+            passwordInput.type = isPassword ? "text" : "password";
+            togglePassword.textContent = isPassword ? "Hide" : "Show";
+            togglePassword.setAttribute(
+                "aria-label",
+                isPassword ? "Hide password" : "Show password"
+            );
+        });
+    </script>
 
 </body>
 </html>
