@@ -5,110 +5,403 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Ahoteɛ | Resident Dashboard</title>
+    <title>AHOTEƐ | Resident Dashboard</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
 
-    <!-- NEW: Load saved theme before displaying the page -->
     <script>
         const savedTheme = localStorage.getItem("ahotee-theme") || "light";
         document.documentElement.setAttribute("data-theme", savedTheme);
     </script>
 </head>
 
-<body>
+<body class="resident-dashboard-page">
 
-<nav class="navbar">
-    <h2>♻ Ahoteɛ</h2>
+<div class="resident-layout">
 
-    <div class="resident-nav-actions">
-        <span>{{ current_user.full_name }}</span>
+    <!-- SIDEBAR -->
+    <aside class="resident-sidebar">
 
-        <!-- NEW: Theme switch -->
-        <button type="button" id="themeToggle">
-            🌙 Dark Mode
-        </button>
+        <a href="{{ url_for('resident.dashboard') }}"
+           class="resident-brand">
+            <span class="resident-brand-icon">♻</span>
+            <span>
+                <strong>AHOTEƐ</strong>
+                <small>SMART WASTE MANAGEMENT</small>
+            </span>
+        </a>
 
-        <a href="{{ url_for('auth.logout') }}">Logout</a>
-    </div>
-</nav>
+        <nav class="resident-sidebar-nav">
 
-<main class="dashboard">
-
-    <h1>Resident Dashboard</h1>
-
-    <p>Welcome to Ahoteɛ Waste Management.</p>
-
-    <section class="dashboard-grid">
-
-        <div class="dashboard-card">
-            <h3>Report Uncollected Waste</h3>
-            <p>Report waste that has not been collected in your area.</p>
-            <a href="{{ url_for('resident.report_waste') }}">
-                Report Waste
+            <a href="{{ url_for('resident.dashboard') }}"
+               class="resident-nav-link active">
+                <span>▦</span> Dashboard
             </a>
-        </div>
 
-        <div class="dashboard-card">
-            <h3>Find Collection Services</h3>
-            <p>Find waste collection providers near your location.</p>
-            <a href="{{ url_for('resident.find_services') }}">
-                Find Services
+            <a href="{{ url_for('resident.report_waste') }}"
+               class="resident-nav-link">
+                <span>✎</span> Report Waste
             </a>
-        </div>
 
-        <div class="dashboard-card">
-            <h3>Track Complaints</h3>
-            <p>
-                Monitor the progress of your submitted complaints.
-            </p>
-            <a href="{{ url_for('resident.my_complaints') }}">
-                Track Complaints
+            <a href="{{ url_for('resident.find_services') }}"
+               class="resident-nav-link">
+                <span>⌖</span> Find Services
             </a>
-        </div>
 
-        <div class="dashboard-card">
-            <h3>My Profile</h3>
-            <p>View your personal account information.</p>
-            <a href="#">View Profile</a>
-        </div>
-
-        <div class="dashboard-card">
-            <h3>Total Complaints</h3>
-            <h2>{{ total_complaints }}</h2>
-        </div>
-
-        <div class="dashboard-card">
-            <h3>Pending Complaints</h3>
-            <h2>{{ pending_complaints }}</h2>
-        </div>
-
-        <div class="dashboard-card">
-            <h3>Resolved Complaints</h3>
-            <h2>{{ resolved_complaints }}</h2>
-        </div>
-
-        <div class="dashboard-card">
-            <h3>Find Collection Services</h3>
-            <p>
-                Discover approved waste collection companies
-                serving your community.
-            </p>
-            <a href="{{ url_for('resident.find_services') }}">
-                Find Services
+            <a href="{{ url_for('resident.my_complaints') }}"
+               class="resident-nav-link">
+                <span>▤</span> My Complaints
             </a>
+
+            <a href="{{ url_for('resident.my_profile') }}"
+               class="resident-nav-link">
+                <span>♙</span> My Profile
+            </a>
+
+        </nav>
+
+        <div class="resident-sidebar-bottom">
+
+            <a href="{{ url_for('auth.logout') }}"
+               class="resident-nav-link logout-link">
+                <span>⇥</span> Logout
+            </a>
+
+            <div class="resident-sidebar-footer">
+                <span>♻</span>
+                <p>Keeping our communities clean, one report at a time.</p>
+            </div>
+
         </div>
 
-    </section>
+    </aside>
 
-</main>
 
-<!-- NEW: Theme switching functionality -->
+    <!-- MAIN CONTENT -->
+    <main class="resident-main">
+
+        <!-- TOP BAR -->
+        <header class="resident-topbar">
+
+            <div>
+                <p class="resident-topbar-label">RESIDENT PORTAL</p>
+                <h2>Dashboard</h2>
+            </div>
+
+            <div class="resident-topbar-actions">
+
+                <button type="button"
+                        id="themeToggle"
+                        class="resident-theme-toggle">
+                    🌙 Dark Mode
+                </button>
+
+                <div class="resident-user">
+
+                    <div class="resident-avatar">
+                        {{ current_user.full_name[0]|upper if current_user.full_name else 'R' }}
+                    </div>
+
+                    <div>
+                        <strong>{{ current_user.full_name }}</strong>
+                        <small>Resident</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="resident-content">
+
+            <!-- WELCOME SECTION -->
+            <section class="resident-welcome">
+
+                <div>
+                    <span class="resident-eyebrow">WELCOME TO AHOTEƐ</span>
+
+                    <h1>
+                        Hello, {{ current_user.full_name }}!
+                    </h1>
+
+                    <p>
+                        Together, let's keep Ghana clean and healthy.
+                        Manage your waste reports and track collection progress here.
+                    </p>
+                </div>
+
+                <div class="resident-welcome-icon">🌿</div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="resident-stat-grid">
+
+                <div class="resident-stat-card">
+
+                    <div class="resident-stat-icon total-icon">▤</div>
+
+                    <div>
+                        <p>Total Reports</p>
+                        <h2>{{ total_complaints }}</h2>
+                        <small>All complaints submitted</small>
+                    </div>
+
+                </div>
+
+
+                <div class="resident-stat-card">
+
+                    <div class="resident-stat-icon pending-icon">◷</div>
+
+                    <div>
+                        <p>Pending Reports</p>
+                        <h2>{{ pending_complaints }}</h2>
+                        <small>Awaiting attention</small>
+                    </div>
+
+                </div>
+
+
+                <div class="resident-stat-card">
+
+                    <div class="resident-stat-icon resolved-icon">✓</div>
+
+                    <div>
+                        <p>Resolved Reports</p>
+                        <h2>{{ resolved_complaints }}</h2>
+                        <small>Successfully resolved</small>
+                    </div>
+
+                </div>
+
+
+                <div class="resident-stat-card">
+
+                    <div class="resident-stat-icon community-icon">♻</div>
+
+                    <div>
+                        <p>Your Impact</p>
+                        <h2>Thank You!</h2>
+                        <small>For helping keep Ghana clean</small>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- REPORT WASTE BANNER -->
+            <section class="resident-report-banner">
+
+                <div class="resident-report-message">
+
+                    <span>MAKE A DIFFERENCE</span>
+
+                    <h2>See uncollected waste?</h2>
+
+                    <p>
+                        Report it through AHOTEƐ and help your community
+                        get cleaner and healthier.
+                    </p>
+
+                    <a href="{{ url_for('resident.report_waste') }}"
+                       class="resident-primary-button">
+                        Report Waste <span>→</span>
+                    </a>
+
+                </div>
+
+                <div class="resident-report-art">
+                    <span>♻</span>
+                    <span>🌱</span>
+                    <span>🌍</span>
+                </div>
+
+            </section>
+
+
+            <!-- QUICK ACTIONS -->
+            <section class="resident-section">
+
+                <div class="resident-section-heading">
+
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>What would you like to do today?</p>
+                    </div>
+
+                </div>
+
+
+                <div class="resident-action-grid">
+
+                    <a href="{{ url_for('resident.report_waste') }}"
+                       class="resident-action-card">
+
+                        <span class="resident-action-icon">✎</span>
+
+                        <strong>Report Waste</strong>
+
+                        <small>Submit a new waste complaint</small>
+
+                        <span class="resident-action-arrow">→</span>
+
+                    </a>
+
+
+                    <a href="{{ url_for('resident.find_services') }}"
+                       class="resident-action-card">
+
+                        <span class="resident-action-icon">⌖</span>
+
+                        <strong>Find Services</strong>
+
+                        <small>Locate nearby collection providers</small>
+
+                        <span class="resident-action-arrow">→</span>
+
+                    </a>
+
+
+                    <a href="{{ url_for('resident.my_complaints') }}"
+                       class="resident-action-card">
+
+                        <span class="resident-action-icon">▤</span>
+
+                        <strong>Track Complaints</strong>
+
+                        <small>Check the status of your reports</small>
+
+                        <span class="resident-action-arrow">→</span>
+
+                    </a>
+
+
+                    <a href="{{ url_for('resident.my_profile') }}"
+                       class="resident-action-card">
+
+                        <span class="resident-action-icon">♙</span>
+
+                        <strong>My Profile</strong>
+
+                        <small>Update your personal information</small>
+
+                        <span class="resident-action-arrow">→</span>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECENT COMPLAINTS -->
+            <section class="resident-section resident-recent-section">
+
+                <div class="resident-section-heading">
+
+                    <div>
+                        <h2>Recent Complaints</h2>
+                        <p>Keep track of your latest waste reports.</p>
+                    </div>
+
+                    <a href="{{ url_for('resident.my_complaints') }}"
+                       class="resident-view-all">
+                        View All →
+                    </a>
+
+                </div>
+
+
+                <div class="resident-recent-card">
+
+                    {% if complaints %}
+
+                        {% for complaint in complaints[:5] %}
+
+                            <div class="resident-complaint-row">
+
+                                <div class="resident-complaint-icon">
+                                    ♻
+                                </div>
+
+                                <div class="resident-complaint-details">
+
+                                    <strong>
+                                        {{ complaint.reference_number }}
+                                    </strong>
+
+                                    <small>
+                                        {{ complaint.category }}
+
+                                        {% if complaint.created_at %}
+                                            · {{ complaint.created_at.strftime("%d %b %Y") }}
+                                        {% endif %}
+                                    </small>
+
+                                </div>
+
+                                <span class="resident-status status-{{ complaint.status|lower|replace('_', '-') }}">
+                                    {{ complaint.status|replace('_', ' ')|title }}
+                                </span>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="resident-empty-state">
+
+                            <span>♻</span>
+
+                            <h3>No complaints yet</h3>
+
+                            <p>
+                                You haven't submitted a waste complaint.
+                                Your reports will appear here.
+                            </p>
+
+                            <a href="{{ url_for('resident.report_waste') }}"
+                               class="resident-primary-button">
+                                Submit Your First Report
+                            </a>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="resident-footer">
+                © 2026 AHOTEƐ Smart Waste Management System.
+                Building cleaner communities together.
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- THEME SWITCH -->
 <script>
+
     const themeToggle = document.getElementById("themeToggle");
 
     function updateThemeButton() {
+
         const currentTheme =
             document.documentElement.getAttribute("data-theme");
 
@@ -118,7 +411,9 @@
                 : "🌙 Dark Mode";
     }
 
+
     themeToggle.addEventListener("click", function () {
+
         const currentTheme =
             document.documentElement.getAttribute("data-theme");
 
@@ -130,9 +425,12 @@
         localStorage.setItem("ahotee-theme", newTheme);
 
         updateThemeButton();
+
     });
 
+
     updateThemeButton();
+
 </script>
 
 </body>

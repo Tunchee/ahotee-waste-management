@@ -19,6 +19,7 @@ from sqlalchemy import select
 
 from app.extensions import db
 from app.models import (
+    User,
     Complaint,
     ComplaintUpdate,
     CollectionTask,
@@ -445,4 +446,119 @@ def track_complaint(complaint_id):
         "resident/track_complaint.html",
         complaint=complaint,
         task=task
+    )
+
+
+
+# =====================================================
+# RESIDENT MY PROFILE
+# =====================================================
+
+@resident.route("/profile", methods=["GET", "POST"])
+@login_required
+def my_profile():
+
+    if current_user.role != "resident":
+        abort(403)
+
+    if request.method == "POST":
+
+        full_name = request.form.get("full_name", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        phone = request.form.get("phone", "").strip()
+
+        current_password = request.form.get("current_password", "")
+        new_password = request.form.get("new_password", "")
+        confirm_password = request.form.get("confirm_password", "")
+
+        # Validate personal information.
+        if not full_name or not email:
+            flash(
+                "Full name and email are required.",
+                "danger"
+            )
+            return redirect(url_for("resident.my_profile"))
+
+        if len(full_name) > 150 or len(email) > 255 or len(phone) > 30:
+            flash(
+                "One or more profile fields are too long.",
+                "danger"
+            )
+            return redirect(url_for("resident.my_profile"))
+
+        # Check whether another account uses this email.
+        existing_user = User.query.filter(
+            User.email == email,
+            User.id != current_user.id
+        ).first()
+
+        if existing_user:
+            flash(
+                "This email address is already registered.",
+                "danger"
+            )
+            return redirect(url_for("resident.my_profile"))
+
+        # Change password only when a new password is provided.
+        if new_password:
+
+            if not current_password:
+                flash(
+                    "Enter your current password to change it.",
+                    "danger"
+                )
+                return redirect(url_for("resident.my_profile"))
+
+            if not current_user.check_password(current_password):
+                flash(
+                    "Your current password is incorrect.",
+                    "danger"
+                )
+                return redirect(url_for("resident.my_profile"))
+
+            if len(new_password) < 8:
+                flash(
+                    "Your new password must contain at least 8 characters.",
+                    "danger"
+                )
+                return redirect(url_for("resident.my_profile"))
+
+            if new_password != confirm_password:
+                flash(
+                    "Your new passwords do not match.",
+                    "danger"
+                )
+                return redirect(url_for("resident.my_profile"))
+
+            current_user.set_password(new_password)
+
+        # Update account information.
+        current_user.full_name = full_name
+        current_user.email = email
+        current_user.phone = phone
+
+        try:
+            db.session.commit()
+
+            flash(
+                "Your profile has been updated successfully.",
+                "success"
+            )
+
+        except Exception:
+            db.session.rollback()
+
+            current_app.logger.exception(
+                "Failed to update resident profile"
+            )
+
+            flash(
+                "Unable to update your profile. Please try again.",
+                "danger"
+            )
+
+        return redirect(url_for("resident.my_profile"))
+
+    return render_template(
+        "resident/profile.html"
     )

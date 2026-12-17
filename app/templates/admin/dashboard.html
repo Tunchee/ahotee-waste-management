@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>Ahoteɛ | Administration</title>
 
@@ -11,152 +10,325 @@
           href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
-<!-- UPDATED: Administrator is permanently in dark mode -->
 <body class="admin-dark">
 
-<nav class="navbar admin-navbar">
-    <h2>♻ Ahoteɛ Administration</h2>
-    <a href="{{ url_for('auth.logout') }}">Logout</a>
-</nav>
+<div class="admin-layout">
 
-<main class="dashboard admin-dashboard">
+    <!-- ADMIN SIDEBAR -->
+    <aside class="admin-sidebar">
 
-    <header class="admin-welcome">
-        <h1>Administrator Dashboard</h1>
-        <p>Monitor and manage waste collection activities.</p>
-    </header>
-
-    <!-- DASHBOARD STATISTICS -->
-
-    <section class="admin-overview">
-
-        <div class="admin-section-heading">
-            <div>
-                <h2>System Overview</h2>
-                <p>A summary of activities across the platform.</p>
-            </div>
+        <div class="admin-brand">
+            <span class="admin-brand-icon">♻</span>
+            <h2>AHOTEƐ</h2>
+            <small>Administration Portal</small>
         </div>
 
-        <section class="dashboard-grid admin-stats-grid">
+        <nav class="admin-sidebar-nav">
 
-            <div class="dashboard-card admin-stat-card">
-                <h3>Total Residents</h3>
-                <p>{{ total_residents }}</p>
-            </div>
+            <a href="#overview" class="active">
+                <span>▦</span>
+                Dashboard
+            </a>
 
-            <div class="dashboard-card admin-stat-card">
-                <h3>Total Complaints</h3>
-                <p>{{ total_complaints }}</p>
-            </div>
+            <a href="{{ url_for('admin.complaints') }}">
+                <span>📋</span>
+                Complaints
+            </a>
 
-            <div class="dashboard-card admin-stat-card">
-                <h3>Pending Complaints</h3>
-                <p>{{ pending_complaints }}</p>
-            </div>
+            <a href="{{ url_for('admin.manage_providers') }}">
+                <span>🚛</span>
+                Collection Providers
+            </a>
 
-            <div class="dashboard-card admin-stat-card">
-                <h3>Resolved Complaints</h3>
-                <p>{{ resolved_complaints }}</p>
-            </div>
+            <a href="{{ url_for('admin.verify_collections') }}">
+                <span>✔</span>
+                Verify Collections
+            </a>
 
-            <div class="dashboard-card admin-stat-card">
-                <h3>Total Providers</h3>
-                <p>{{ total_providers }}</p>
-            </div>
+            <a href="{{ url_for('admin.reports') }}">
+                <span>📊</span>
+                Reports & Analytics
+            </a>
 
-            <div class="dashboard-card admin-stat-card">
-                <h3>Approved Providers</h3>
-                <p>{{ approved_providers }}</p>
-            </div>
+        </nav>
 
-            <div class="dashboard-card admin-stat-card">
-                <h3>Awaiting Verification</h3>
-                <p>{{ awaiting_verification }}</p>
-            </div>
+        <div class="admin-sidebar-bottom">
 
-        </section>
+            <a href="{{ url_for('auth.logout') }}">
+                <span>↪</span>
+                Logout
+            </a>
 
-    </section>
-
-
-    <!-- UPDATED: ADMINISTRATION NOW HAS ITS OWN SEPARATE CONTAINER -->
-
-    <section class="admin-management-section">
-
-        <div class="admin-section-heading">
-            <div>
-                <h2>Administration</h2>
-                <p>Manage complaints, collection providers and verification.</p>
-            </div>
         </div>
 
-        <section class="dashboard-grid admin-actions-grid">
+    </aside>
 
-            <div class="dashboard-card admin-action-card">
-                <div class="admin-card-icon">📋</div>
 
-                <h3>Complaints Management</h3>
+    <!-- MAIN ADMIN CONTENT -->
+    <main class="admin-main">
 
-                <p>
-                    Review resident complaints and update their progress.
-                </p>
+        <!-- TOPBAR -->
+        <header class="admin-topbar">
 
-                <a href="{{ url_for('admin.complaints') }}">
-                    Manage Complaints
-                </a>
+            <div>
+                <span class="admin-eyebrow">ADMINISTRATION PORTAL</span>
+                <h1>Administrator Dashboard</h1>
+                <p>Monitor and manage waste collection activities.</p>
             </div>
 
-            <div class="dashboard-card admin-action-card">
-                <div class="admin-card-icon">🚛</div>
+            <div class="admin-user-info">
 
-                <h3>Collection Providers</h3>
+                <div class="admin-user-avatar">
+                    {{ current_user.full_name[0]|upper if current_user.full_name else 'A' }}
+                </div>
 
-                <p>
-                    Register, manage and approve collection companies.
-                </p>
-
-                <a href="{{ url_for('admin.manage_providers') }}">
-                    Manage Providers
-                </a>
-            </div>
-
-            <div class="dashboard-card admin-action-card">
-                <div class="admin-card-icon">✔</div>
-
-                <h3>Collection Verification</h3>
-
-                <p>
-                    Review completed waste collection tasks.
-                </p>
-
-                <a href="{{ url_for('admin.verify_collections') }}">
-                    Verify Collections
-                </a>
-            </div>
-
-
-            <!-- Reports & Analytics -->
-            <div class="dashboard-card admin-action-card">
-
-                <div class="admin-card-icon">📊</div>
-
-                <h3>Reports & Analytics</h3>
-
-                <p>
-                    View complaint statistics, monthly trends and provider performance.
-                </p>
-
-                <a href="{{ url_for('admin.reports') }}">
-                    View Reports
-                </a>
+                <div>
+                    <strong>{{ current_user.full_name }}</strong>
+                    <small>Administrator</small>
+                </div>
 
             </div>
 
-        </section>
+        </header>
 
-    </section>
 
-</main>
+        <div class="admin-content">
+
+            <!-- WELCOME BANNER -->
+            <section class="admin-welcome">
+
+                <div>
+                    <span>SYSTEM CONTROL CENTRE</span>
+
+                    <h2>Welcome, Administrator!</h2>
+
+                    <p>
+                        Here's an overview of waste collection activities
+                        and the current performance of Ahoteɛ.
+                    </p>
+                </div>
+
+                <div class="admin-welcome-icon">♻</div>
+
+            </section>
+
+
+            <!-- FLASH MESSAGES -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+
+            <!-- SYSTEM OVERVIEW -->
+            <section class="admin-overview" id="overview">
+
+                <div class="admin-section-heading">
+
+                    <div>
+                        <h2>System Overview</h2>
+
+                        <p>
+                            A summary of activities across the platform.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="admin-stats-grid">
+
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-top">
+                            <span>👥</span>
+                            <small>Residents</small>
+                        </div>
+
+                        <h3>{{ total_residents }}</h3>
+                        <p>Total registered residents</p>
+                    </div>
+
+
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-top">
+                            <span>📋</span>
+                            <small>Complaints</small>
+                        </div>
+
+                        <h3>{{ total_complaints }}</h3>
+                        <p>Total submitted complaints</p>
+                    </div>
+
+
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-top">
+                            <span>⏳</span>
+                            <small>Pending</small>
+                        </div>
+
+                        <h3>{{ pending_complaints }}</h3>
+                        <p>Complaints awaiting attention</p>
+                    </div>
+
+
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-top">
+                            <span>✅</span>
+                            <small>Resolved</small>
+                        </div>
+
+                        <h3>{{ resolved_complaints }}</h3>
+                        <p>Successfully resolved complaints</p>
+                    </div>
+
+
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-top">
+                            <span>🚛</span>
+                            <small>Providers</small>
+                        </div>
+
+                        <h3>{{ total_providers }}</h3>
+                        <p>Total registered providers</p>
+                    </div>
+
+
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-top">
+                            <span>👍</span>
+                            <small>Approved</small>
+                        </div>
+
+                        <h3>{{ approved_providers }}</h3>
+                        <p>Approved collection providers</p>
+                    </div>
+
+
+                    <div class="admin-stat-card admin-stat-highlight">
+                        <div class="admin-stat-top">
+                            <span>🔍</span>
+                            <small>Verification</small>
+                        </div>
+
+                        <h3>{{ awaiting_verification }}</h3>
+                        <p>Collections awaiting verification</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ADMINISTRATION -->
+            <section class="admin-management-section"
+                     id="administration">
+
+                <div class="admin-section-heading">
+
+                    <div>
+                        <h2>Administration</h2>
+
+                        <p>
+                            Manage complaints, providers and collection activities.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- ADMIN ACTION CARDS -->
+                <div class="admin-actions-grid">
+
+
+                    <!-- COMPLAINTS -->
+                    <article class="admin-action-card">
+
+                        <div class="admin-card-icon">📋</div>
+
+                        <h3>Complaints Management</h3>
+
+                        <p>
+                            Review resident complaints, monitor progress
+                            and manage reported waste problems.
+                        </p>
+
+                        <a href="{{ url_for('admin.complaints') }}">
+                            Manage Complaints →
+                        </a>
+
+                    </article>
+
+
+                    <!-- PROVIDERS -->
+                    <article class="admin-action-card">
+
+                        <div class="admin-card-icon">🚛</div>
+
+                        <h3>Collection Providers</h3>
+
+                        <p>
+                            Register collection companies, manage their
+                            information and approve providers.
+                        </p>
+
+                        <a href="{{ url_for('admin.manage_providers') }}">
+                            Manage Providers →
+                        </a>
+
+                    </article>
+
+
+                    <!-- VERIFICATION -->
+                    <article class="admin-action-card">
+
+                        <div class="admin-card-icon">✔</div>
+
+                        <h3>Collection Verification</h3>
+
+                        <p>
+                            Inspect completed collection tasks and
+                            approve or reject submitted work.
+                        </p>
+
+                        <a href="{{ url_for('admin.verify_collections') }}">
+                            Verify Collections →
+                        </a>
+
+                    </article>
+
+
+                    <!-- REPORTS -->
+                    <article class="admin-action-card">
+
+                        <div class="admin-card-icon">📊</div>
+
+                        <h3>Reports & Analytics</h3>
+
+                        <p>
+                            View complaint statistics, monthly trends
+                            and provider performance reports.
+                        </p>
+
+                        <a href="{{ url_for('admin.reports') }}">
+                            View Reports →
+                        </a>
+
+                    </article>
+
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
 
 </body>
 </html>

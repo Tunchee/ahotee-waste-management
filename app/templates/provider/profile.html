@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Ahoteɛ | Provider Profile</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script>
+        const savedTheme = localStorage.getItem("ahotee-theme") || "light";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    </script>
+</head>
+
+<body class="resident-dashboard-page provider-dashboard-page">
+
+<div class="resident-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="resident-sidebar">
+
+        <div class="resident-brand">
+            <span>♻</span>
+            <h2>AHOTEƐ</h2>
+            <small>Collection Services</small>
+        </div>
+
+        <nav class="resident-sidebar-nav">
+
+            <a href="{{ url_for('provider.dashboard') }}">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('provider.dashboard') }}#my-tasks">
+                <span>♻</span> My Collection Tasks
+            </a>
+
+            <a href="{{ url_for('provider.dashboard') }}#task-statistics">
+                <span>▤</span> Task Statistics
+            </a>
+
+            <a href="{{ url_for('provider.my_profile') }}" class="active">
+                <span>♙</span> My Profile
+            </a>
+
+        </nav>
+
+        <div class="resident-sidebar-bottom">
+            <a href="{{ url_for('auth.logout') }}">
+                <span>↪</span> Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="resident-main">
+
+        <header class="resident-topbar">
+
+            <div>
+                <h3>My Profile</h3>
+                <p>Manage your provider account information.</p>
+            </div>
+
+            <div class="resident-topbar-user">
+
+                <button type="button" id="themeToggle">
+                    🌙 Dark Mode
+                </button>
+
+                <div class="resident-avatar">
+                    {{ current_user.full_name[0]|upper if current_user.full_name else 'P' }}
+                </div>
+
+                <strong>{{ current_user.full_name }}</strong>
+
+            </div>
+
+        </header>
+
+
+        <div class="resident-content">
+
+            <section class="resident-welcome">
+
+                <div>
+                    <span>PROVIDER ACCOUNT</span>
+
+                    <h1>My Profile</h1>
+
+                    <p>
+                        Keep your personal and account information up to date.
+                    </p>
+                </div>
+
+                <div class="resident-welcome-icon">♙</div>
+
+            </section>
+
+
+            <!-- FLASH MESSAGES -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+
+            <!-- PERSONAL INFORMATION -->
+            <section class="resident-section">
+
+                <div class="resident-section-heading">
+                    <div>
+                        <h2>Personal Information</h2>
+                        <p>Update your name, email and phone number.</p>
+                    </div>
+                </div>
+
+                <div class="profile-page-card">
+
+                    <form method="POST"
+                          action="{{ url_for('provider.my_profile') }}">
+
+                        <div class="profile-form-grid">
+
+                            <div>
+                                <label for="full_name">Full Name</label>
+
+                                <input
+                                    type="text"
+                                    id="full_name"
+                                    name="full_name"
+                                    value="{{ current_user.full_name }}"
+                                    maxlength="150"
+                                    required>
+                            </div>
+
+                            <div>
+                                <label for="email">Email Address</label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    value="{{ current_user.email }}"
+                                    maxlength="255"
+                                    required>
+                            </div>
+
+                            <div>
+                                <label for="phone">Phone Number</label>
+
+                                <input
+                                    type="text"
+                                    id="phone"
+                                    name="phone"
+                                    value="{{ current_user.phone or '' }}"
+                                    maxlength="30">
+                            </div>
+
+                        </div>
+
+
+                        <div class="profile-form-actions">
+                            <button type="submit">
+                                Save Personal Information
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- COMPANY INFORMATION -->
+            <section class="resident-section">
+
+                <div class="resident-section-heading">
+                    <div>
+                        <h2>Company Information</h2>
+                        <p>Information associated with your provider profile.</p>
+                    </div>
+                </div>
+
+                <div class="profile-page-card">
+
+                    <div class="profile-form-grid">
+
+                        <div>
+                            <label>Company Name</label>
+                            <input type="text"
+                                   value="{{ provider_profile.company_name }}"
+                                   readonly>
+                        </div>
+
+                        <div>
+                            <label>Company Email</label>
+                            <input type="text"
+                                   value="{{ provider_profile.email or 'Not provided' }}"
+                                   readonly>
+                        </div>
+
+                        <div>
+                            <label>Company Phone</label>
+                            <input type="text"
+                                   value="{{ provider_profile.phone or 'Not provided' }}"
+                                   readonly>
+                        </div>
+
+                        <div>
+                            <label>Service Area</label>
+                            <input type="text"
+                                   value="{{ provider_profile.service_area or 'Not provided' }}"
+                                   readonly>
+                        </div>
+
+                        <div>
+                            <label>Operating Hours</label>
+                            <input type="text"
+                                   value="{{ provider_profile.operating_hours or 'Not provided' }}"
+                                   readonly>
+                        </div>
+
+                        <div>
+                            <label>Business Address</label>
+                            <input type="text"
+                                   value="{{ provider_profile.address or 'Not provided' }}"
+                                   readonly>
+                        </div>
+
+                    </div>
+
+                    <p class="profile-company-note">
+                        Company information is managed through the administrator.
+                        Contact your administrator when these details need to change.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- CHANGE PASSWORD -->
+            <section class="resident-section">
+
+                <div class="resident-section-heading">
+                    <div>
+                        <h2>Change Password</h2>
+                        <p>Update your login password for better account security.</p>
+                    </div>
+                </div>
+
+                <div class="profile-page-card">
+
+                    <form method="POST"
+                          action="{{ url_for('provider.my_profile') }}">
+
+                        <!-- Preserve current personal information -->
+                        <input type="hidden"
+                               name="full_name"
+                               value="{{ current_user.full_name }}">
+
+                        <input type="hidden"
+                               name="email"
+                               value="{{ current_user.email }}">
+
+                        <input type="hidden"
+                               name="phone"
+                               value="{{ current_user.phone or '' }}">
+
+                        <div class="profile-form-grid">
+
+                            <div>
+                                <label for="current_password">
+                                    Current Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="current_password"
+                                    name="current_password"
+                                    autocomplete="current-password"
+                                    placeholder="Enter current password">
+                            </div>
+
+                            <div>
+                                <label for="new_password">
+                                    New Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="new_password"
+                                    name="new_password"
+                                    minlength="8"
+                                    autocomplete="new-password"
+                                    placeholder="Enter new password">
+                            </div>
+
+                            <div>
+                                <label for="confirm_password">
+                                    Confirm New Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="confirm_password"
+                                    name="confirm_password"
+                                    minlength="8"
+                                    autocomplete="new-password"
+                                    placeholder="Confirm new password">
+                            </div>
+
+                        </div>
+
+                        <div class="profile-form-actions">
+                            <button type="submit">
+                                Update Password
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- THEME SWITCHING -->
+<script>
+
+    const themeToggle = document.getElementById("themeToggle");
+
+    function updateThemeButton() {
+
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        themeToggle.textContent =
+            currentTheme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+    }
+
+    themeToggle.addEventListener("click", function () {
+
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        const newTheme =
+            currentTheme === "dark" ? "light" : "dark";
+
+        document.documentElement.setAttribute("data-theme", newTheme);
+
+        localStorage.setItem("ahotee-theme", newTheme);
+
+        updateThemeButton();
+
+    });
+
+    updateThemeButton();
+
+</script>
+
+</body>
+</html>
